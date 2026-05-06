@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Feliz Aniversario ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(#FB000B, #FDBCAA);
+    color: whi#FDBCAAte;
+    overflow-x: hidden;
+}
+
+h1 {
+    margin-top: 20px;
+}
+
+img {
+    border-radius: 20px;
+    margin-top: 20px;
+    width: 250px;
+}
+
+button {
+    background: white;
+    color: #ff4b5c;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.mensaje {
+    max-width: 90%;
+    margin: auto;
+    margin-top: 20px;
+    font-size: 18px;
+    display: none;
+}
+
+/* Corazones */
+.corazon {
+    position: fixed;
+    top: -10px;
+    color: red;
+    font-size: 20px;
+    animation: caer linear infinite;
+}
+
+@keyframes caer {
+    to {
+        transform: translateY(100vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Feliz Aniversario ❤️</h1>
+
+<img src="IMG-20250524-WA0004.jpg">
+
+<br>
+
+<button onclick="mostrarMensaje()">💌 Tocá acá</button>
+<br>
+
+<button onclick="reproducirMusica()">🎵 Reproducir música</button>
+
+<div class="mensaje" id="mensaje">
+
+<p>Amor,</p>
+
+<p>Hoy no es un día más, hoy es nuestro día, el día en que comenzó esta hermosa relación. Y aunque parezca algo simple, para mí significa muchísimo, porque marca todo lo que venimos construyendo juntos.</p>
+
+<p>Desde que entraste en mi vida, algo cambió en mí. Empecé a ver todo distinto, a disfrutar más los momentos y a valorar lo simple, porque con vos todo se vuelve especial.</p>
+
+<p>A veces me pongo a pensar en cómo empezó todo, y me cuesta creer lo lejos que llegamos. Sin darme cuenta, pasaste a ser una parte fundamental de mi vida, alguien que no quiero que falte nunca.</p>
+
+<p>Me encanta pensar en nuestros recuerdos, en las risas, en las charlas, en cada momento que compartimos. Incluso en los días difíciles, porque siempre estuvimos juntos.</p>
+
+<p>Hay momentos muy simples que con vos se vuelven únicos. Una charla cualquiera, una salida, o incluso no hacer nada… pero estar juntos ya hace que todo valga la pena.</p>
+
+<p>Sos una persona increíble. Tenés algo que me hace bien, que me calma y que me hace feliz. Sos mi tranquilidad y también mi alegría.</p>
+
+<p>Sos esa persona que aparece en mis pensamientos cuando algo bueno me pasa, y también cuando necesito sentirme mejor. Eso para mí significa mucho más de lo que puedo explicar.</p>
+
+<p>Capaz no soy perfecto, pero lo que siento por vos es real. Es un amor que crece cada día, que es más fuerte y más verdadero.</p>
+
+<p>Gracias por elegirme, por estar, por acompañarme y por ser quien sos conmigo.</p>
+
+<p>Quiero seguir compartiendo todo con vos, seguir creando recuerdos y seguir caminando juntos.</p>
+
+<p>Y si hay algo que tengo claro, es que quiero seguir sumando momentos con vos, seguir escribiendo esta historia y ver hasta dónde podemos llegar juntos.</p>
+
+<p><b>Feliz aniversario ❤️</b></p>
+
+<p><b>Te amo muchísimo amorcito.</b></p>
+
+</div>
+
+<!-- Música -->
+<audio id="musica" loop>
+  <source src="Frances Limon(MP3_320K).mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function mostrarMensaje() {
+    document.getElementById("mensaje").style.display = "block";
+}
+
+function reproducirMusica() {
+    document.getElementById("musica").play();
+}
+
+// Corazones cayendo
+function crearCorazon() {
+    const corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+    corazon.innerHTML = "❤️";
+    corazon.style.left = Math.random() * 100 + "vw";
+    corazon.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(corazon);
+
+    setTimeout(() => {
+        corazon.remove();
+    }, 5000);
+}
+
+setInterval(crearCorazon, 300);
+</script>
+
+</body>
+</html>
